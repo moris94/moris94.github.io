@@ -494,17 +494,21 @@ class Builder:
         parts = [f'<section><h2>{esc(evidence["title"])}</h2><p>{esc(evidence["intro"])}</p>']
         if columns := evidence.get("columns"):
             headings = "".join(f'<th scope="col">{esc(label)}</th>' for label in columns)
-            rows = "".join(f'<tr><th scope="row">{esc(label)}</th><td>{esc(result)}</td></tr>'
-                           for label, result in evidence["rows"])
+            rows = "".join(
+                f'<tr><th scope="row">{esc(label)}</th>'
+                + "".join(f'<td>{esc(value)}</td>' for value in values) + '</tr>'
+                for label, *values in evidence["rows"]
+            )
             parts.append(f'<table class="guide-table"><thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table>')
         if download := evidence.get("download"):
             path, label = download
             parts.append(f'<p><a href="{esc(path)}" download>{esc(label)}</a></p>')
         if video := evidence.get("video"):
             path, caption = video
-            parts.append(f'<figure class="guide-video"><video controls playsinline preload="none" width="400" height="868" aria-describedby="guide-video-caption">'
+            parts.append(f'<details class="guide-video"><summary>Watch the 12-second walkthrough</summary>'
+                         f'<figure><video controls playsinline preload="none" width="400" height="868" aria-describedby="guide-video-caption">'
                          f'<source src="{esc(path)}" type="video/mp4"></video>'
-                         f'<figcaption id="guide-video-caption">{esc(caption)} <a href="{esc(path)}">Download the video</a>.</figcaption></figure>')
+                         f'<figcaption id="guide-video-caption">{esc(caption)} <a href="{esc(path)}">Download the video</a>.</figcaption></figure></details>')
         return "".join(parts) + "</section>"
 
     def guide(self, app: dict, lang: str) -> None:
@@ -518,10 +522,11 @@ class Builder:
         app_text = app["t"][app_locale]
         product_name = g.get("product_name", app_text["name"])
         published = "2026-11-18" if lang == "ja" else GUIDE_UPDATED
+        modified = g.get("updated", GUIDE_UPDATED)
         graph = {"@context":"https://schema.org", "@graph":[*self.graph_common(), {
             "@type":"Article", "@id":self.abs(path), "url":self.abs(path),
             "headline":g["title"], "description":g["description"], "inLanguage":lang,
-            "datePublished":published, "dateModified":GUIDE_UPDATED,
+            "datePublished":published, "dateModified":modified,
             "author":{"@type":"Person","name":DEVELOPER},
             "about":{"@id":self.abs(app_path + "#app")}}]}
         head = self.common_head(app, lang, g["title"] + " | " + product_name,
@@ -550,8 +555,8 @@ class Builder:
         if slug == "kaeroute" and lang == "ja":
             checklist = '<p class="resource-callout">持ち物や連絡先だけを紙で確認したい方は、<a href="/kaeroute/ja/checklist/">無料の徒歩帰宅準備チェックリストを開いて印刷</a>できます。</p>'
         dates = f'{labels["published"]} <time datetime="{published}">{ui["date_fmt"](published)}</time>'
-        if published != GUIDE_UPDATED:
-            dates += f' · {labels["updated"]} <time datetime="{GUIDE_UPDATED}">{ui["date_fmt"](GUIDE_UPDATED)}</time>'
+        if published != modified:
+            dates += f' · {labels["updated"]} <time datetime="{modified}">{ui["date_fmt"](modified)}</time>'
         if lang == "zh-TW":
             header = f'''<a class="skip" href="#main">{ui['skip']}</a>
 <header class="site-header"><div class="wrap header-row">
@@ -568,6 +573,7 @@ class Builder:
 <main id="main" class="guide wrap"><article>
 <h1>{esc(g['title'])}</h1>
 <p class="lead">{esc(g['lead'])}</p>
+{self.guide_evidence(g['evidence']) if 'evidence' in g else ''}
 {language_links}
 <p class="note">{DEVELOPER} ({labels['author']}) · {dates}</p>
 <p class="note">{labels['screens']}</p>
@@ -575,14 +581,13 @@ class Builder:
 <div class="cta">{self.store_button(app,lang,placement='guide_example')}</div>
 <section><h2>{labels['before']}</h2><p>{esc(g['before'])}</p></section>
 {steps}
-{self.guide_evidence(g['evidence']) if 'evidence' in g else ''}
 <section class="notice"><h2>{ui['limits']}</h2><p>{esc(g['limits'])}</p></section>
 <section><h2>{labels['decision']}</h2><p>{esc(g['decision'])}</p>
 <div class="cta">{self.store_button(app,lang,placement='guide')}<p class="price-note">{price_note}</p></div></section>
 <p><a href="{app_path}">{labels['overview']}</a> · <a href="{app_path}privacy/">{ui['privacy']}</a> · <a href="{app_path}support/">{ui['support']}</a></p>
 </article></main>{self.footer(lang,slug)}</body></html>"""
         self.write(path, head + body)
-        self.pages.append({"path": path, "alts": alts, "xdef": x_default, "lastmod": GUIDE_UPDATED})
+        self.pages.append({"path": path, "alts": alts, "xdef": x_default, "lastmod": modified})
 
     def app_sub(self, app: dict, lang: str, kind: str, alts: dict, xdef: str) -> None:
         u, t, slug = UI[lang], app["t"][lang], app["slug"]

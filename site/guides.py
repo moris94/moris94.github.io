@@ -73,9 +73,10 @@ GUIDES['taskbit'] = {
 
 GUIDES_EN = {
     "geoalbum": {
-        "title": "Add iPhone Photos From the Same Place to an Existing Album",
-        "description": "Use GeoAlbum to find photos from repeated visits and add selected matches to an existing Apple Photos album.",
-        "lead": "GeoAlbum finds iPhone photos from repeated visits to a shop, workshop, or other location. Save an area and an existing Apple Photos album as a rule, then review and add the photos you choose. The originals stay in your library.",
+        "title": "Add Photos From Repeat Visits to an Existing Apple Photos Album",
+        "description": "Reuse a place and radius in GeoAlbum to find photos from repeat visits, skip photos already in the destination, and add selected matches to an existing Apple Photos album.",
+        "lead": "Use GeoAlbum to add iPhone photos from repeat visits to the same place to an existing Apple Photos album. Save the place, radius, and destination album once. Rerun the rule after each visit, review the new matches, and add the photos you choose.",
+        "updated": "2026-12-03",
         "example": {
             "title": "Organize product photos after two visits to a shop",
             "intro": "Suppose you photograph new products at the same shop each week and keep them in one Apple Photos album.",
@@ -88,14 +89,14 @@ GUIDES_EN = {
             "caption": "The confirmation screen is an app screenshot.",
         },
         "evidence": {
-            "title": "What happens when you run the same location rule again?",
-            "intro": "In a developer test using sample photo records, the first scan offered 3 photos. The second scan checked 7 records and offered 2 new matches. It left out 3 photos already in the album, 1 without a recorded location, and 1 outside the radius. This test ran the matching logic with sample records. The screens show how to review the results in the app.",
-            "columns": ("Photo", "Result of the location scan"),
+            "title": "What a second scan finds",
+            "intro": "A test of GeoAlbum’s matching logic used seven sample photo records. The first scan offered three photos. Here is what happened when the rule ran again after those three had been added.",
+            "columns": ("Photo record", "Result", "Second scan"),
             "rows": [
-                ("Inside the radius and new to the album", "Appears in review. Select it to add it to your existing album."),
-                ("Inside the radius and already in the album", "Counted as already added and left out of the list of new candidates."),
-                ("No recorded location", "Counted separately and left out of the place matches."),
-                ("Outside the saved radius", "Left out of the place matches."),
+                ("New match inside the saved radius", "Appears for review and selection.", "2"),
+                ("Already in the destination album", "Skipped on the repeat scan.", "3"),
+                ("No recorded location", "Counted separately and skipped.", "1"),
+                ("Outside the saved radius", "Excluded from the place matches.", "1"),
             ],
         },
         "before": "Use the map in Apple Photos to find photos from a one-off visit. A saved GeoAlbum rule is useful when you return to the same place and want to reuse the same destination album.",
@@ -124,11 +125,12 @@ GUIDES_EN = {
     "taskbit": {
         "title": "Earn Coins for Completing To-Dos and Furnish a Room on iPhone",
         "description": "Use TaskBit to earn coins for completing tasks and spend them on furniture and decorations for your companion's room.",
-        "lead": "TaskBit is a gamified iPhone to-do list. Completing a task earns coins, which you can spend on furniture and decorations for your companion's room. You can rearrange the room as you collect more items.",
+        "lead": "In TaskBit for iPhone, completing a to-do earns coins you can spend on furniture and decorations for your companion’s room. Open the room to place the furniture in an available spot, then move or store it whenever you want.",
+        "updated": "2026-12-03",
         "preview": ("Give today's task a small reward", "Add a task such as packing tomorrow's bag. When you finish, check it off. Use the coins you collect to choose an item for the room.", "room", "A companion in a furnished room in TaskBit"),
         "evidence": {
-            "title": "A task, a reward, and a piece of furniture",
-            "intro": "Add a task, mark it done to earn coins, then choose furniture for your companion’s room. Put the item in one of its available spots. Completing tasks earns coins, so there is no need to run a focus timer to earn them.",
+            "title": "From one completed task to new furniture",
+            "intro": "Add a to-do such as ‘Pack tomorrow’s bag’ and check it off when you finish. The completion earns coins. Open your companion’s room, choose furniture you can afford, then select one of the item’s available spots.",
             "video": ("/static/files/taskbit-task-to-furniture.mp4", "A silent 12-second walkthrough assembled from TaskBit screens showing task creation, the task list, the room, and furniture placement."),
         },
         "before": "iPhone Reminders can handle checklists and timed reminders. Use TaskBit when a visible reward for completing tasks would make that daily routine more appealing.",
@@ -143,17 +145,18 @@ GUIDES_EN = {
     "studyfocus": {
         "title": "Block Social Apps While Studying and Reblock Them After Breaks",
         "description": "Set up the Study Focus iPhone timer to block selected social apps while studying, allow them on breaks, and reblock them when the break ends.",
-        "lead": "Study Focus – Social Blocker is an iPhone study timer that blocks the social apps you select while you study and unblocks them on breaks. It automatically blocks those apps again when the break ends. Start the next focus timer yourself.",
+        "lead": "Study Focus – Social Blocker for iPhone blocks selected social apps during study, unlocks them during a timed break, and automatically reblocks them when the break ends. Grant Screen Time access before you select the apps to block.",
+        "updated": "2026-12-03",
         "preview": ("Study for 25 minutes and take a five-minute break", "Choose which apps to block and set your study and break lengths. Selected apps are blocked during the study period, available on the break, and blocked again when it ends.", "break", "The Study Focus app showing the time left in a break"),
         "evidence": {
-            "title": "What happens to the same app at each timer stage?",
-            "intro": "For a 25-minute study session and a five-minute break, choose one social app after granting Screen Time access. Open that same app during each stage to check the result. The guide images show example screens from the app.",
-            "columns": ("Stage", "Expected result with Study Focus – Social Blocker"),
+            "title": "When you can open the selected app",
+            "intro": "Set a 25-minute study timer and a five-minute break. Select one social app and open it at each stage to check the expected behavior.",
+            "columns": ("Stage", "Expected behavior"),
             "rows": [
-                ("Study timer is running", "Opening the selected social app shows a Screen Time block."),
-                ("Five-minute break is running", "The selected app becomes available automatically."),
-                ("The break ends", "The selected app is blocked again. Tap Start Next Focus to begin another timer."),
-                ("Built-in iPhone Focus", "Use Focus to change which notifications come through. Study Focus ties access to selected apps to the study and break timer."),
+                ("Before you start", "Grant Screen Time access and select the app to block."),
+                ("During study", "The selected app is blocked."),
+                ("During the timed break", "The selected app unlocks automatically."),
+                ("When the break ends", "The app is automatically blocked again. Tap Start Next Focus to start another study timer."),
             ],
         },
         "before": "Allow Study Focus to use Screen Time before picking apps to block. iOS Focus can silence notifications when that is all you need.",
@@ -171,7 +174,8 @@ GUIDES_ZH_TW = {
     "kaeroute": {
         "title": "步行返家路線準備：離線地圖與 A4 PDF 列印",
         "description": "用 iPhone 的 Kaeroute 預先規劃從公司或學校走路回家，儲存路線、地圖與轉彎資訊。Pro 可匯出 A4 PDF 列印。",
-        "lead": "用 Kaeroute 先規劃一條步行返家路線。儲存完成後，即使沒有網路，也能查看地圖、路線和沿途轉彎資訊。Kaeroute Pro 可匯出包含路線總覽、分段地圖與轉彎清單的 A4 PDF，方便列印備用。",
+        "lead": "用 Kaeroute 免費規劃一份步行返家計畫。事先儲存地圖後，沒有網路也能查看主路線和沿途轉彎資訊。需要紙本備用時，可用一次購買的 Kaeroute Pro 匯出 A4 PDF 列印。",
+        "updated": "2026-12-03",
         "product_name": "Kaeroute 返家路線・防災準備",
         "before": "請在平時有網路時準備。例如，平常搭捷運通勤，可以先做一份從公司到住家或家人約定集合地點的步行計畫。下方為臺北車站到大安森林公園的 App 操作示例。",
         "steps": [
@@ -180,8 +184,13 @@ GUIDES_ZH_TW = {
             ("使用 Pro 匯出及列印 A4 PDF", "在計畫中選擇「製作PDF（Pro）」。預覽總覽圖、分段地圖與轉彎清單後，可分享、儲存到 iPhone 的「檔案」，或以支援 AirPrint 的印表機列印。圖中的轉彎編號可對照清單。", "pdf"),
         ],
         "evidence": {
-            "title": "下載臺北步行路線的 A4 PDF 範例",
-            "intro": "這是 Kaeroute Pro 匯出的六頁範例，路線從臺北車站周邊到大安森林公園。PDF 含一頁路線總覽、三頁分段地圖和兩頁轉彎清單。開發者在 iOS 26.2 模擬器重新啟動 App 並阻擋 HTTP 請求後，確認已儲存的地圖可用，並產出這份 PDF。你可以在自己的 iPhone 開啟飛航模式複查儲存結果。",
+            "title": "免費離線查看與 Pro 的 A4 PDF",
+            "intro": "範例從臺北車站周邊出發，步行至大安森林公園。六頁 PDF 包含路線總覽、三張分段地圖及兩頁轉彎清單。開發者在 iOS 26.2 模擬器重新啟動 App 並封鎖 HTTP 請求後，確認已儲存的地圖可用並匯出此檔。",
+            "columns": ("版本", "可用功能"),
+            "rows": [
+                ("免費版", "建立一份計畫。先連網儲存地圖，之後可離線查看主要路線、地圖及轉彎資訊。"),
+                ("Pro（一次購買）", "匯出含總覽、分段地圖及轉彎清單的 A4 PDF，可分享、存檔或列印。"),
+            ],
             "download": ("/static/files/kaeroute-taipei-route-example.pdf", "下載臺北返家路線範例（A4 PDF，2.3 MB）"),
         },
         "shot_alts": {
