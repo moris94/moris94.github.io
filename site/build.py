@@ -673,9 +673,14 @@ class Builder:
             'href="/static/img/taskbit/apple-touch-icon.png"', 'href="/static/img/hub-favicon.png"')
         o = OTHER[lang]
         guide_links = "".join(
-            f'<li><a href="/{slug}/{lang}/guides/{GUIDES[slug]["slug"]}/">{esc(g["title"])}</a></li>'
-            for slug, g in GUIDE_CONTENT[lang].items()
+            f'<li><a href="/{slug}/{lang}/guides/{GUIDES[slug]["slug"]}/">'
+            f'{esc(self.apps[slug]["t"][lang]["name"])} · {esc(guide["title"])}</a></li>'
+            for slug, guide in GUIDE_CONTENT[lang].items()
         )
+        for slug, guide in GUIDES_ZH_TW.items():
+            guide_path = f'/{slug}/zh-TW/guides/{GUIDES[slug]["slug"]}/'
+            guide_links += (f'<li><a href="{guide_path}" lang="zh-TW" hreflang="zh-TW">'
+                            f'{esc(guide["product_name"])} · {esc(guide["title"])}</a></li>')
         body = f"""<body class="t-hub">
 <a class="skip" href="#main">{UI[lang]['skip']}</a>
 <header class="site-header"><div class="wrap header-row"><a class="brand" href="{path}"><span>Ryo Morishita</span></a>
@@ -694,7 +699,7 @@ class Builder:
 </html>
 """
         self.write(path, head + "\n" + body)
-        self.pages.append({"path": path, "alts": alts, "xdef": "/", "lastmod": GUIDE_UPDATED})
+        self.pages.append({"path": path, "alts": alts, "xdef": "/", "lastmod": "2026-12-03"})
 
     def not_found(self) -> None:
         head = self.head(lang="ja", title="ページが見つかりません / Page not found", description="お探しのページは見つかりませんでした。",
