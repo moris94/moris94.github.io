@@ -521,6 +521,11 @@ class Builder:
         app_path = f"/{slug}/{app_locale}/"
         app_text = app["t"][app_locale]
         product_name = g.get("product_name", app_text["name"])
+        text_file = f"{slug}-guide-{lang}.md"
+        text_link = ""
+        if (SITE / "public" / text_file).is_file():
+            label = "下載純文字指南（Markdown）" if lang == "zh-TW" else "Download the text guide (Markdown)"
+            text_link = f'<p><a href="/{text_file}" download>{label}</a></p>'
         published = "2026-11-18" if lang == "ja" else GUIDE_UPDATED
         modified = g.get("updated", GUIDE_UPDATED)
         graph = {"@context":"https://schema.org", "@graph":[*self.graph_common(), {
@@ -584,6 +589,7 @@ class Builder:
 <section class="notice"><h2>{ui['limits']}</h2><p>{esc(g['limits'])}</p></section>
 <section><h2>{labels['decision']}</h2><p>{esc(g['decision'])}</p>
 <div class="cta">{self.store_button(app,lang,placement='guide')}<p class="price-note">{price_note}</p></div></section>
+{text_link}
 <p><a href="{app_path}">{labels['overview']}</a> · <a href="{app_path}privacy/">{ui['privacy']}</a> · <a href="{app_path}support/">{ui['support']}</a></p>
 </article></main>{self.footer(lang,slug)}</body></html>"""
         self.write(path, head + body)

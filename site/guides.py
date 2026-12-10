@@ -76,7 +76,7 @@ GUIDES_EN = {
         "title": "Add Photos From Repeat Visits to an Existing Apple Photos Album",
         "description": "Reuse a place and radius in GeoAlbum to find photos from repeat visits, skip photos already in the destination, and add selected matches to an existing Apple Photos album.",
         "lead": "Use GeoAlbum to add iPhone photos from repeat visits to the same place to an existing Apple Photos album. Save the place, radius, and destination album once. Rerun the rule after each visit, review the new matches, and add the photos you choose.",
-        "updated": "2026-12-03",
+        "updated": "2026-12-10",
         "example": {
             "title": "Organize product photos after two visits to a shop",
             "intro": "Suppose you photograph new products at the same shop each week and keep them in one Apple Photos album.",
@@ -126,7 +126,7 @@ GUIDES_EN = {
         "title": "Earn Coins for Completing To-Dos and Furnish a Room on iPhone",
         "description": "Use TaskBit to earn coins for completing tasks and spend them on furniture and decorations for your companion's room.",
         "lead": "In TaskBit for iPhone, completing a to-do earns coins you can spend on furniture and decorations for your companion’s room. Open the room to place the furniture in an available spot, then move or store it whenever you want.",
-        "updated": "2026-12-03",
+        "updated": "2026-12-10",
         "preview": ("Give today's task a small reward", "Add a task such as packing tomorrow's bag. When you finish, check it off. Use the coins you collect to choose an item for the room.", "room", "A companion in a furnished room in TaskBit"),
         "evidence": {
             "title": "From one completed task to new furniture",
@@ -146,7 +146,7 @@ GUIDES_EN = {
         "title": "Block Social Apps While Studying and Reblock Them After Breaks",
         "description": "Set up the Study Focus iPhone timer to block selected social apps while studying, allow them on breaks, and reblock them when the break ends.",
         "lead": "Study Focus – Social Blocker for iPhone blocks selected social apps during study, unlocks them during a timed break, and automatically reblocks them when the break ends. Grant Screen Time access before you select the apps to block.",
-        "updated": "2026-12-03",
+        "updated": "2026-12-10",
         "preview": ("Study for 25 minutes and take a five-minute break", "Choose which apps to block and set your study and break lengths. Selected apps are blocked during the study period, available on the break, and blocked again when it ends.", "break", "The Study Focus app showing the time left in a break"),
         "evidence": {
             "title": "When you can open the selected app",
@@ -175,7 +175,7 @@ GUIDES_ZH_TW = {
         "title": "步行返家路線準備：離線地圖與 A4 PDF 列印",
         "description": "用 iPhone 的 Kaeroute 預先規劃從公司或學校走路回家，儲存路線、地圖與轉彎資訊。Pro 可匯出 A4 PDF 列印。",
         "lead": "用 Kaeroute 免費規劃一份步行返家計畫。事先儲存地圖後，沒有網路也能查看主路線和沿途轉彎資訊。需要紙本備用時，可用一次購買的 Kaeroute Pro 匯出 A4 PDF 列印。",
-        "updated": "2026-12-03",
+        "updated": "2026-12-10",
         "product_name": "Kaeroute 返家路線・防災準備",
         "before": "請在平時有網路時準備。例如，平常搭捷運通勤，可以先做一份從公司到住家或家人約定集合地點的步行計畫。下方為臺北車站到大安森林公園的 App 操作示例。",
         "steps": [
