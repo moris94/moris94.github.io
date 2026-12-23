@@ -1,4 +1,4 @@
-"""カエルート (Kaeroute) — facts: docs/website/app-information.md (App Store 1.0.0, checked 2026-11-06).
+"""カエルート (Kaeroute) — facts: docs/website/app-information.md (App Store 1.1.0, checked 2026-12-23).
 
 The app UI is Japanese and Traditional Chinese only and the app is not on the US App Store,
 so the English page links to the Japan store and shows the Japanese screens.
@@ -14,9 +14,9 @@ APP = {
     "theme": "kaeroute",
     "theme_color": "#F2F1EC",
     "store_id": "6811297451",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "min_ios": "17.0",
-    "checked": "2026-11-06",
+    "checked": "2026-12-23",
     "langs": ("ja", "en"),
     "primary_lang": "ja",
     "shot_langs": ("ja", "zh-TW"),
@@ -42,7 +42,7 @@ APP["t"]["ja"] = {
     "hub_line_en": "Prepare and save a walking route home from work or school before a disaster.",
     "hub_note_en": "The app is in Japanese and Traditional Chinese.",
     "headline": "帰る道を、<br>スマホにも、紙にも。",
-    "lead": "カエルートは、災害や交通機関の停止に備えて、職場・学校から自宅や集合場所までの徒歩ルートを<strong>平常時に</strong>準備するiPhoneアプリです。地図とルートを先に保存しておけば、通信できないときも確認できます。",
+    "lead": "災害や交通機関の停止に備えて、職場や学校から自宅までの徒歩帰宅計画を<strong>平常時に</strong>作成。計画を保存したら、詳細画面で地図の保存状況を確認できます。ダウンロードが途中で止まっても、その場で再試行できます。<br><a lang='zh-TW' hreflang='zh-TW' href='/kaeroute/zh-TW/guides/prepare-walking-route/'>繁體中文｜規劃步行返家路線與儲存離線地圖</a>",
     "price_note": "無料（1件の計画）。カエルート Pro は買い切り¥980。iOS 17.0以降。",
     "hero_shot": "route",
     "hero_alt": "帰宅計画「職場から集合場所へ」の画面。オフライン保存済み、3.8 km、約0時間47分、主経路と代替経路の切り替え、地図上の徒歩ルート、曲がり角の一覧",
@@ -56,7 +56,7 @@ APP["t"]["ja"] = {
         ("データの保存先", "地点・計画・メモは端末内。アカウント登録、アプリのクラウド同期、常時の位置追跡はありません"),
         ("地図・経路データ", "© OpenStreetMap contributors、openrouteservice（HeiGIT）"),
         ("カテゴリ", "ナビゲーション、ユーティリティ"),
-        ("バージョン", "1.0.0（2026年9月24日公開）"),
+        ("バージョン", "1.1.0（2026年11月22日公開）"),
         ("開発・提供", "Ryo Morishita"),
     ],
     "features_h": "準備する、保存する、参照する",
@@ -190,7 +190,7 @@ APP["t"]["en"] = {
     "hub_line_en": "Prepare and save a walking route home from work or school before a disaster.",
     "hub_note_en": "The app is in Japanese and Traditional Chinese.",
     "headline": "Your way home, on your phone and on paper.",
-    "lead": "Kaeroute (<span lang=\"ja\">カエルート</span>) is an iPhone app for preparing a walking route from your workplace or school to home or a family meeting point <strong>before</strong> a disaster or transit shutdown. Save the maps and route in advance and you can check them even without a connection.",
+    "lead": "Prepare a walking route home from work or school before a disaster or transit shutdown. Save your plan, check the offline map download on the plan details screen and retry there if the download stops.",
     "price_note": "The app's interface is in Japanese and Traditional Chinese. Free with one plan; Kaeroute Pro is a one-time ¥980 purchase on the Japan App Store. Requires iOS 17.0 or later.",
     "hero_shot": "route",
     "hero_alt": "A saved route plan in the Japanese interface: saved for offline use, 3.8 km, about 47 minutes, tabs for the main and alternative routes, the walking route on a map and a list of turns",
@@ -206,7 +206,7 @@ APP["t"]["en"] = {
         ("Where data is stored", "Places, plans and notes stay on your device. No account, no cloud sync and no continuous location tracking"),
         ("Map and route data", "© OpenStreetMap contributors, openrouteservice (HeiGIT)"),
         ("Category", "Navigation, Utilities"),
-        ("Version", "1.0.0 (released September 24, 2026, Japan time)"),
+        ("Version", "1.1.0 (released November 22, 2026, Japan time)"),
         ("Developer", "Ryo Morishita"),
     ],
     "features_h": "Plan, save, refer",

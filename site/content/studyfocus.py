@@ -1,4 +1,4 @@
-"""StudyFocus (勉強集中 / Study Focus) — facts: docs/website/app-information.md (App Store 1.0, checked 2026-11-06)."""
+"""StudyFocus (勉強集中 / Study Focus) — facts: docs/website/app-information.md (App Store 1.1.0, checked 2026-12-23)."""
 
 TERMS = "https://bottlenose-network-d4d.notion.site/StudyFocus-3ba661a42a4a80c8a72dce3a4a054361"
 MAIL = "shunmemo.support@gmail.com"
@@ -17,9 +17,9 @@ APP = {
     "theme": "studyfocus",
     "theme_color": "#F7F8F6",
     "store_id": "6800586592",
-    "version": "1.0",
+    "version": "1.1.0",
     "min_ios": "17.0",
-    "checked": "2026-11-06",
+    "checked": "2026-12-23",
     "langs": ("en", "ja"),
     "primary_lang": "en",
     "ui_languages": ["en", "ja"],
@@ -47,7 +47,7 @@ APP["t"]["ja"] = {
     "hub_line_en": "A study timer that blocks social apps while you focus and lets you use them on breaks.",
     "hub_note_en": "Called 勉強集中 in Japan and Study Focus in English.",
     "headline": "休憩はSNSで。<br>終われば、勉強へ。",
-    "lead": "勉強集中（Study Focus）は、集中時間のあいだ選んだSNSなどのアプリを自動でブロックし、休憩時間になると使えるようにするiPhoneの集中タイマーです。休憩が終わると対象のアプリは自動で再びブロックされるので、「少しだけのつもり」が長引きません。",
+    "lead": "勉強集中（Study Focus）で、集中と休憩の長さをプリセットから選んでタイマーを開始。選んだSNSなどのアプリは集中中にブロックされ、休憩中だけ使えます。休憩が終わると自動で再びブロックされます。",
     "price_note": "無料（制限あり）。Proは月額300円の自動更新サブスクリプション。iOS 17.0以降。",
     "hero_art": rhythm("集中", "休憩", "ブロック中", "使える", "集中と休憩のくり返し"),
     "hero_shot": "focus",
@@ -61,7 +61,7 @@ APP["t"]["ja"] = {
         ("言語", "日本語、英語"),
         ("データの保存先", "タイマー設定、ブロック対象、記録は端末内。サーバーへの同期と外部の分析サービスは使いません"),
         ("カテゴリ", "教育、仕事効率化"),
-        ("バージョン", "1.0（2026年8月15日公開）"),
+        ("バージョン", "1.1.0（2026年12月13日公開）"),
         ("開発・提供", "Ryo Morishita"),
     ],
     "features_h": "勉強集中でできること",
@@ -182,7 +182,7 @@ APP["t"]["en"] = {
     "hub_line_en": "A study timer that blocks social apps while you focus and lets you use them on breaks.",
     "hub_note_ja": "日本のApp Storeでは「勉強集中」という名前です。",
     "headline": "Take your social media break. Then get back to studying.",
-    "lead": "Study Focus is an iPhone focus timer that automatically blocks the apps you choose, such as social media, during focus sessions and makes them available when your break starts. When the break ends, those apps are blocked again automatically, so a quick look doesn't turn into half an hour.",
+    "lead": "Choose a focus and break preset, then start your first session. Study Focus blocks the apps you select while you study, unlocks them for your break and automatically blocks them again when the break ends.",
     "price_note": "Free with limits. Pro is a $2.99/month auto-renewing subscription in the US. Requires iOS 17.0 or later.",
     "hero_art": rhythm("Focus", "Break", "Blocked", "Available", "Alternating focus and break periods"),
     "hero_shot": "focus",
@@ -196,7 +196,7 @@ APP["t"]["en"] = {
         ("Languages", "English, Japanese"),
         ("Where data is stored", "Timer settings, blocked apps and history stay on your device. No server sync and no third-party analytics"),
         ("Category", "Education, Productivity"),
-        ("Version", "1.0 (released August 14, 2026, US time)"),
+        ("Version", "1.1.0 (released December 13, 2026, US time)"),
         ("Developer", "Ryo Morishita"),
     ],
     "features_h": "What you can do with Study Focus",

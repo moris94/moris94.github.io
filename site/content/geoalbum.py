@@ -1,4 +1,4 @@
-"""GeoAlbum — facts: docs/website/app-information.md (App Store 1.1.0, checked 2026-11-06)."""
+"""GeoAlbum — facts: docs/website/app-information.md (App Store 1.2.0, checked 2026-12-23)."""
 
 POLICY = "https://bottlenose-network-d4d.notion.site/GeoAlbum-3dd661a42a4a80a4940ffe0ed93721e0"
 MAIL = "shunmemo.support@gmail.com"
@@ -12,9 +12,9 @@ APP = {
     "theme": "geoalbum",
     "theme_color": "#F6F8FB",
     "store_id": "6813050203",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "min_ios": "18.0",
-    "checked": "2026-11-06",
+    "checked": "2026-12-23",
     "langs": ("en", "ja"),
     "primary_lang": "en",
     "ui_languages": ["en", "ja"],
@@ -35,14 +35,14 @@ APP = {
 APP["t"]["ja"] = {
     "name": "GeoAlbum",
     "store_name": "GeoAlbum",
-    "modified": "2026-11-22",
+    "modified": "2026-12-23",
     "title": "GeoAlbum：撮影場所で写真をApple「写真」のアルバムへ整理するiPhoneアプリ",
     "description": "GeoAlbumは、保存した場所ルールで撮影位置が一致する写真を見つけ、確認した写真をApple「写真」のアルバムへまとめて追加するiPhoneアプリです。照合は端末内。1ルールは無料、Proは買い切り。",
     "og_alt": "GeoAlbumのアイコンと、場所ルールで見つかった写真の確認画面",
     "hub_line_ja": "同じ場所で撮った写真を、いつもの「写真」アルバムへまとめて追加。",
     "hub_line_en": "Add photos taken at the same place to your usual Apple Photos album in one go.",
     "headline": "場所を登録。写真を確認。<br>いつものアルバムへ。",
-    "lead": "GeoAlbumは、保存した「場所ルール」に撮影位置が一致する写真を見つけ、あなたが確認した写真をApple「写真」のアルバムへまとめて追加するiPhoneアプリです。同じ店舗や作業場所で繰り返し撮った写真を、いつものアルバムにまとめるときに使えます。写真の原本を移動・削除・複製することはありません。",
+    "lead": "同じ場所で撮った写真から、今回の旅行分だけをアルバムへ。GeoAlbumは保存した場所ルールと撮影期間で候補を絞り、確認した写真だけをApple「写真」のアルバムに追加します。無料の1ルールでも期間を指定できます。原本の移動・削除・複製は行いません。",
     "price_note": "無料（場所ルール1つ）。GeoAlbum Proは買い切り¥1,100。iOS 18.0以降。",
     "hero_art": RINGS,
     "hero_shot": "album",
@@ -57,7 +57,7 @@ APP["t"]["ja"] = {
         ("対象の写真", "撮影位置が記録された写真とLive Photos。動画、非表示の写真、撮影位置のない写真は対象外"),
         ("プライバシー", "照合は端末内。アカウント登録、広告、行動追跡なし"),
         ("カテゴリ", "写真/ビデオ、ユーティリティ"),
-        ("バージョン", "1.1.0（2026年10月1日公開）"),
+        ("バージョン", "1.2.0（2026年12月11日公開）"),
         ("開発・提供", "Ryo Morishita"),
     ],
     "features_h": "GeoAlbumでできること",
@@ -191,7 +191,7 @@ APP["t"]["en"] = {
     "hub_line_ja": "同じ場所で撮った写真を、いつもの「写真」アルバムへまとめて追加。",
     "hub_line_en": "Add photos taken at the same place to your usual Apple Photos album in one go.",
     "headline": "Save a place.<br>Review the photos.<br>Add them to your album.",
-    "lead": "GeoAlbum is an iPhone app that finds photos whose recorded location matches a saved location rule, then adds the photos you confirm to an album in Apple Photos. It never moves, deletes or copies your originals.",
+    "lead": "Same place, different trips? Choose a saved place and the dates of your trip. Review the matches, then add the photos you want to an album in Apple Photos. Date filtering works with your free location rule. GeoAlbum never moves, deletes or duplicates your originals.",
     "price_note": "Free with one location rule. GeoAlbum Pro is a one-time $6.99 purchase. Requires iOS 18.0 or later.",
     "hero_art": RINGS,
     "hero_shot": "album",
@@ -206,7 +206,7 @@ APP["t"]["en"] = {
         ("Supported photos", "Photos and Live Photos with a recorded location. Videos, hidden photos and photos without location data are excluded"),
         ("Privacy", "Matching happens on your device. No account, ads or behavioral tracking"),
         ("Category", "Photo &amp; Video, Utilities"),
-        ("Version", "1.1.0 (released October 1, 2026)"),
+        ("Version", "1.2.0 (released December 10, 2026, US time)"),
         ("Developer", "Ryo Morishita"),
     ],
     "features_h": "What you can do with GeoAlbum",

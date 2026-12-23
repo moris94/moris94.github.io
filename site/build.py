@@ -339,7 +339,7 @@ class Builder:
             "inLanguage": app["ui_languages"],
             "sameAs": sorted(set(app["store_url"].values())) + [self.abs(f"/{slug}/{o}/") for o in app["langs"] if o != lang],
         }
-        modified = GUIDE_UPDATED if slug in GUIDE_CONTENT[lang] else t.get("modified", app["checked"])
+        modified = max(app["checked"], t.get("modified", ""), GUIDE_UPDATED if slug in GUIDE_CONTENT[lang] else "")
         page = {"@type": "WebPage", "@id": self.abs(path), "url": self.abs(path), "name": t["title"],
                 "description": t["description"], "inLanguage": lang, "about": {"@id": self.abs(f"/{slug}/{lang}/#app")},
                 "isPartOf": {"@id": self.abs("/#website")}, "dateModified": modified}
@@ -487,7 +487,7 @@ class Builder:
                           f'{taiwan_link}</section>')
             body = body.replace('<section class="facts-section"', guide_link + '<section class="facts-section"', 1)
         self.write(path, head + "\n" + body)
-        lastmod = GUIDE_UPDATED if slug in GUIDE_CONTENT[lang] else t.get("modified", app["checked"])
+        lastmod = max(app["checked"], t.get("modified", ""), GUIDE_UPDATED if slug in GUIDE_CONTENT[lang] else "")
         self.pages.append({"path": path, "alts": alts, "xdef": xdef, "lastmod": lastmod})
 
     def guide_evidence(self, evidence: dict) -> str:
